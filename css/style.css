@@ -1,0 +1,238 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 10px;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: hsl(240, 38%, 20%);
+}
+
+.slider,
+.slider__container {
+  position: relative;
+}
+
+.slider {
+  margin: 0 auto;
+  width: 100vw;
+}
+.slider__container {
+  display: flex;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding-top: 6rem;
+  background-image: url(../images/pattern-bg.svg), url(../images/pattern-quotes.svg);
+  background-position: left 50% top 30px, left 50% top 362px;
+  background-size: 330px, 60px;
+  background-repeat: no-repeat, no-repeat;
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+}
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+.slide.next {
+  transform: translateX(100%);
+}
+.slide.last {
+  transform: translateX(-100%);
+}
+.slide__img-box {
+  background-image: url(../images/pattern-bg.svg);
+  background-position: left 49% top 30px;
+  background-size: 331px;
+  background-repeat: no-repeat;
+}
+.slide__img {
+  display: block;
+  margin: 0 auto;
+  max-width: 255px;
+  border-radius: 6px;
+  box-shadow: -9px 46px 63px -47px rgba(45, 38, 105, 0.85);
+}
+.slide__content {
+  margin: 8rem auto 0;
+  max-width: 320px;
+  font-size: 1.9rem;
+  text-align: center;
+}
+.slide__text {
+  line-height: 130%;
+}
+.slide__user {
+  margin-top: 2rem;
+  font-size: 1.6rem;
+}
+.slide__user-name {
+  font-weight: bold;
+}
+.slide__user-job {
+  color: hsl(240, 18%, 77%);
+}
+.slide__btns {
+  position: absolute;
+  display: flex;
+  top: 315px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.slide__btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: white;
+}
+.slide__btn img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 9px;
+}
+.slide__btn--prev {
+  border-radius: 200px 0 0 200px;
+}
+.slide__btn--next {
+  border-radius: 0 200px 200px 0;
+}
+
+@media (width >= 64rem) {
+  button {
+    cursor: pointer;
+  }
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+  }
+  .slider,
+  .slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slider {
+    height: 800px;
+  }
+  .slider__container {
+    padding: 0;
+  }
+  .slide {
+    flex-direction: row-reverse;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 1030px;
+    background-position: left 96.6% top 49%, left 18% top 38.5%;
+    background-size: 516px, 81px;
+  }
+  .slide__img, .slide__content {
+    position: relative;
+  }
+  .slide__img {
+    right: 24px;
+    margin: 0;
+    max-width: 400px;
+  }
+  .slide__content {
+    top: 30px;
+    left: 24px;
+    margin: 0;
+    max-width: unset;
+    font-size: 2.7rem;
+    text-align: left;
+    z-index: 1;
+  }
+  .slide__text {
+    max-width: 510px;
+  }
+  .slide__user {
+    display: flex;
+    gap: 1rem;
+    margin-top: 4rem;
+    font-size: 2rem;
+  }
+  .slide__btns {
+    top: 75%;
+    left: 61.5vw;
+  }
+}
+@media (width >= 68.75rem) {
+  .slide__btns {
+    left: 61vw;
+  }
+}
+@media (width >= 75rem) {
+  .slide__btns {
+    left: 60vw;
+  }
+}
+@media (width >= 80rem) {
+  .slide {
+    max-width: 1250px;
+    background-position: left 99.5% top 48%, left 16% top 35%;
+    background-size: 695px, 120px;
+  }
+  .slide__img {
+    max-width: 540px;
+  }
+  .slide__content {
+    font-size: 3.2rem;
+  }
+  .slide__img {
+    right: 29px;
+  }
+  .slide__content {
+    left: 29px;
+  }
+  .slide__text {
+    max-width: 580px;
+  }
+  .slide__btns {
+    top: 83.8%;
+    left: 58.5vw;
+  }
+  .slide__btn {
+    width: 56px;
+    height: 56px;
+  }
+  .slide__btn img {
+    width: 11px;
+  }
+}
+@media (width >= 90rem) {
+  .slide__btns {
+    left: 57.5vw;
+  }
+}
+@media (width >= 96rem) {
+  .slide__btns {
+    left: 57vw;
+  }
+}
+@media (width >= 103.125rem) {
+  .slide__btns {
+    left: 56.5vw;
+  }
+}
+@media (width >= 112.5rem) {
+  .slide__btns {
+    left: 55.5vw;
+  }
+}/*# sourceMappingURL=style.css.map */

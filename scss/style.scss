@@ -1,0 +1,286 @@
+$blue-950: hsl(240, 38%, 20%);
+$gray-400: hsl(240, 18%, 77%);
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+*,
+*::before,
+*::after {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 10px;
+}
+
+body {
+	font-family: 'Inter', sans-serif;
+	color: $blue-950;
+}
+
+.slider,
+.slider__container {
+	position: relative;
+}
+
+.slider {
+	margin: 0 auto;
+	width: 100vw;
+
+	&__container {
+		display: flex;
+		height: 100svh;
+		width: 100%;
+		overflow: hidden;
+	}
+}
+
+.slide {
+	position: absolute;
+	inset: 0;
+	padding-top: 6rem;
+	background-image: url(../images/pattern-bg.svg), url(../images/pattern-quotes.svg);
+	background-position: left 50% top 30px, left 50% top 362px;
+	background-size: 330px, 60px;
+	background-repeat: no-repeat, no-repeat;
+	opacity: 0;
+	transition: all 0.3s ease-in-out;
+
+	&.active {
+		opacity: 1;
+		transform: translateX(0);
+	}
+
+	&.next {
+		transform: translateX(100%);
+	}
+
+	&.last {
+		transform: translateX(-100%);
+	}
+
+	&__img-box {
+		background-image: url(../images/pattern-bg.svg);
+		background-position: left 49% top 30px;
+		background-size: 331px;
+		background-repeat: no-repeat;
+	}
+
+	&__img {
+		display: block;
+		margin: 0 auto;
+		max-width: 255px;
+		border-radius: 6px;
+		-webkit-box-shadow: -9px 46px 63px -47px rgb(45 38 105 / 85%);
+		-moz-box-shadow: -9px 46px 63px -47px rgb(45 38 105 / 85%);
+		box-shadow: -9px 46px 63px -47px rgb(45 38 105 / 85%);
+	}
+
+	&__content {
+		margin: 8rem auto 0;
+		max-width: 320px;
+		font-size: 1.9rem;
+		text-align: center;
+	}
+
+	&__text {
+		line-height: 130%;
+	}
+
+	&__user {
+		margin-top: 2rem;
+		font-size: 1.6rem;
+
+		&-name {
+			font-weight: bold;
+		}
+		&-job {
+			color: $gray-400;
+		}
+	}
+
+	&__btns {
+		position: absolute;
+		display: flex;
+		top: 315px;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	&__btn {
+		position: relative;
+		width: 40px;
+		height: 40px;
+		border: none;
+		background-color: white;
+
+		img {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 9px;
+		}
+
+		&--prev {
+			border-radius: 200px 0 0 200px;
+		}
+
+		&--next {
+			border-radius: 0 200px 200px 0;
+		}
+	}
+}
+
+@media (width >= 64rem) {
+	button {
+		cursor: pointer;
+	}
+
+	body {
+		display: grid;
+		place-items: center;
+		min-height: 100vh;
+	}
+
+	.slider,
+	.slide {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.slider {
+		height: 800px;
+	}
+
+	.slider__container {
+		padding: 0;
+	}
+
+	.slide {
+		flex-direction: row-reverse;
+		padding: 0;
+		margin: 0 auto;
+		max-width: 1030px;
+		background-position: left 96.6% top 49%, left 18% top 38.5%;
+		background-size: 516px, 81px;
+
+		&__img,
+		&__content {
+			position: relative;
+		}
+
+		&__img {
+			right: 24px;
+			margin: 0;
+			max-width: 400px;
+		}
+
+		&__content {
+			top: 30px;
+			left: 24px;
+			margin: 0;
+			max-width: unset;
+			font-size: 2.7rem;
+			text-align: left;
+			z-index: 1;
+		}
+
+		&__text {
+			max-width: 510px;
+		}
+
+		&__user {
+			display: flex;
+			gap: 1rem;
+			margin-top: 4rem;
+			font-size: 2rem;
+		}
+
+		&__btns {
+			top: 75%;
+			left: 61.5vw;
+		}
+	}
+}
+
+@media (width >= 68.75rem) {
+	.slide__btns {
+		left: 61vw;
+	}
+}
+
+@media (width >= 75rem) {
+	.slide__btns {
+		left: 60vw;
+	}
+}
+
+@media (width >= 80rem) {
+	.slide {
+		max-width: 1250px;
+		background-position: left 99.5% top 48%, left 16% top 35%;
+		background-size: 695px, 120px;
+
+		&__img {
+			max-width: 540px;
+		}
+
+		&__content {
+			font-size: 3.2rem;
+		}
+
+		&__img {
+			right: 29px;
+		}
+
+		&__content {
+			left: 29px;
+		}
+
+		&__text {
+			max-width: 580px;
+		}
+
+		&__btns {
+			top: 83.8%;
+			left: 58.5vw;
+		}
+
+		&__btn {
+			width: 56px;
+			height: 56px;
+
+			img {
+				width: 11px;
+			}
+		}
+	}
+}
+
+@media (width >= 90rem) {
+	.slide__btns {
+		left: 57.5vw;
+	}
+}
+
+@media (width >= 96rem) {
+	.slide__btns {
+		left: 57vw;
+	}
+}
+
+@media (width >= 103.125rem) {
+	.slide__btns {
+		left: 56.5vw;
+	}
+}
+
+@media (width >= 112.5rem) {
+	.slide__btns {
+		left: 55.5vw;
+	}
+}
